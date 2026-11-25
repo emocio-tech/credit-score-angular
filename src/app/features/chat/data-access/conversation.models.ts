@@ -41,3 +41,10 @@ export interface ChatMessage {
   statut?: 'envoi' | 'erreur';
   champsAjoutes?: string[];
 }
+
+/** Partie de l'état du chat qui alimente le panneau « Votre dossier ». */
+export interface EtatDossier {
+  dossier: Dossier | null;
+  completude: number | null;
+  termine: boolean;
+}

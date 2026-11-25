@@ -39,7 +39,9 @@ describe('ChatStore', () => {
   it('les messages sont stockés en sessionStorage et repris après rechargement', async () => {
     await demarrer();
     const p = store.envoyer('Salut');
-    http.expectOne(`${BASE}/conversations/abc/messages`).flush({ conversationId: 'abc', content: 'Ok' });
+    http
+      .expectOne(`${BASE}/conversations/abc/messages`)
+      .flush({ conversationId: 'abc', content: 'Ok', dossier: { type_credit: 'immobilier' }, completude: 40, termine: false });
     await p;
     expect(JSON.parse(sessionStorage.getItem(CLE_MESSAGES)!).map((m: { contenu: string }) => m.contenu)).toEqual([
       'Bonjour',
@@ -51,6 +53,9 @@ describe('ChatStore', () => {
     await rechargé.init();
     expect(rechargé.messages().map((m) => m.contenu)).toEqual(['Bonjour', 'Salut', 'Ok']);
     expect(rechargé.messages()[0].heure).toBeInstanceOf(Date);
+    expect(rechargé.dossier()).toEqual({ type_credit: 'immobilier' });
+    expect(rechargé.completude()).toBe(40);
+    expect(rechargé.termine()).toBe(false);
     http.expectNone(`${BASE}/conversations/start`);
   });
 

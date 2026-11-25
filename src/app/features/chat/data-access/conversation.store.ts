@@ -36,6 +36,12 @@ export class ChatStore {
     if (id) {
       this.conversationId.set(id);
       const sauvegardes = this.storage.lireMessages().map((m) => (m.statut === 'envoi' ? { ...m, statut: 'erreur' as const } : m));
+      const etat = this.storage.lireEtat();
+      if (etat) {
+        this.dossier.set(etat.dossier);
+        this.completude.set(etat.completude);
+        this.termine.set(etat.termine);
+      }
       this.sequence = sauvegardes.reduce((max, m) => Math.max(max, m.id), 0);
       this.modifier(() => (sauvegardes.length ? sauvegardes : [this.creer('assistant', ACCUEIL_PAR_DEFAUT)]));
       return;
@@ -131,6 +137,7 @@ export class ChatStore {
     if (reponse.dossier !== undefined) this.dossier.set(reponse.dossier);
     if (reponse.completude !== undefined) this.completude.set(reponse.completude);
     if (reponse.termine !== undefined) this.termine.set(reponse.termine);
+    this.storage.ecrireEtat({ dossier: this.dossier(), completude: this.completude(), termine: this.termine() });
   }
 
   private creer(role: ChatMessage['role'], contenu: string, statut?: ChatMessage['statut']): ChatMessage {

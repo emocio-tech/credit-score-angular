@@ -1,13 +1,31 @@
 import { Injectable } from '@angular/core';
-import { ChatMessage } from './conversation.models';
+import { ChatMessage, EtatDossier } from './conversation.models';
 
 export const CLE_CONVERSATION = 'creditscore.conversationId';
 
 export const CLE_MESSAGES = 'creditscore.messages';
+export const CLE_ETAT = 'creditscore.etat';
 
-/** Stocke dans sessionStorage l'identifiant de conversation et la liste des messages. */
+/** Stocke dans sessionStorage l'identifiant de conversation, les messages et l'état du dossier. */
 @Injectable({ providedIn: 'root' })
 export class ConversationStorage {
+  lireEtat(): EtatDossier | null {
+    try {
+      const brut = sessionStorage.getItem(CLE_ETAT);
+      return brut ? (JSON.parse(brut) as EtatDossier) : null;
+    } catch {
+      return null;
+    }
+  }
+
+  ecrireEtat(etat: EtatDossier): void {
+    try {
+      sessionStorage.setItem(CLE_ETAT, JSON.stringify(etat));
+    } catch {
+      /* stockage indisponible : le panneau ne survivra pas au rechargement */
+    }
+  }
+
   lireMessages(): ChatMessage[] {
     try {
       const brut = sessionStorage.getItem(CLE_MESSAGES);
@@ -48,6 +66,7 @@ export class ConversationStorage {
     try {
       sessionStorage.removeItem(CLE_CONVERSATION);
       sessionStorage.removeItem(CLE_MESSAGES);
+      sessionStorage.removeItem(CLE_ETAT);
     } catch {
       /* rien à faire */
     }

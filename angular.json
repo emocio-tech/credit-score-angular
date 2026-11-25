@@ -88,6 +88,7 @@
           "options": {
             "port": 4200,
             "host": "localhost",
+            "proxyConfig": "proxy.conf.json",
             "open": false
           }
         },

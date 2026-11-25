@@ -5,7 +5,7 @@ import { ConversationApi } from './conversation.api';
 import { ConversationStorage } from './conversation-storage';
 import { ChatMessage, Dossier, ReponseChat } from './conversation.models';
 
-/** Accueil affiché quand la conversation est reprise après rechargement (D1, v1 : pas d'historique). */
+/** Accueil affiché quand la conversation est reprise après rechargement (historique absent du stockage). */
 export const ACCUEIL_PAR_DEFAUT =
   'Bonjour, je suis Marie, votre assistante virtuelle. Décrivez-moi librement votre projet : achat immobilier, véhicule, travaux…';
 
@@ -35,7 +35,9 @@ export class ChatStore {
     const id = this.storage.lire();
     if (id) {
       this.conversationId.set(id);
-      this.messages.set([this.creer('assistant', ACCUEIL_PAR_DEFAUT)]);
+      const sauvegardes = this.storage.lireMessages().map((m) => (m.statut === 'envoi' ? { ...m, statut: 'erreur' as const } : m));
+      this.sequence = sauvegardes.reduce((max, m) => Math.max(max, m.id), 0);
+      this.modifier(() => (sauvegardes.length ? sauvegardes : [this.creer('assistant', ACCUEIL_PAR_DEFAUT)]));
       return;
     }
     this.enCours.set(true);
@@ -51,7 +53,7 @@ export class ChatStore {
     const contenu = texte.trim();
     if (!contenu || this.enCours()) return;
     const message = this.creer('user', contenu, 'envoi');
-    this.messages.update((liste) => [...liste, message]);
+    this.modifier((liste) => [...liste, message]);
     await this.transmettre(message, true);
   }
 
@@ -77,7 +79,7 @@ export class ChatStore {
       }
       const reponse = await firstValueFrom(this.api.envoyer(this.conversationId()!, message.contenu));
       this.marquer(message.id, undefined);
-      this.messages.update((liste) => [
+      this.modifier((liste) => [
         ...liste,
         { ...this.creer('assistant', reponse.content), champsAjoutes: reponse.champsAjoutes },
       ]);
@@ -114,7 +116,7 @@ export class ChatStore {
       this.dossier.set(null);
       this.completude.set(null);
       this.termine.set(false);
-      this.messages.set([this.creer('assistant', reponse.content)]);
+      this.modifier(() => [this.creer('assistant', reponse.content)]);
       this.appliquer(reponse);
       return true;
     } catch {
@@ -135,15 +137,22 @@ export class ChatStore {
     return { id: ++this.sequence, role, contenu, heure: new Date(), statut };
   }
 
+  /** Met à jour le fil et le persiste dans sessionStorage. */
+  private modifier(fn: (liste: ChatMessage[]) => ChatMessage[]): void {
+    const liste = fn(this.messages());
+    this.messages.set(liste);
+    this.storage.ecrireMessages(liste);
+  }
+
   private marquer(id: number, statut: ChatMessage['statut']): void {
-    this.messages.update((liste) => liste.map((m) => (m.id === id ? { ...m, statut } : m)));
+    this.modifier((liste) => liste.map((m) => (m.id === id ? { ...m, statut } : m)));
   }
 
   private retirer(id: number): void {
-    this.messages.update((liste) => liste.filter((m) => m.id !== id));
+    this.modifier((liste) => liste.filter((m) => m.id !== id));
   }
 
   private remettre(message: ChatMessage): void {
-    this.messages.update((liste) => (liste.some((m) => m.id === message.id) ? liste : [...liste, message]));
+    this.modifier((liste) => (liste.some((m) => m.id === message.id) ? liste : [...liste, message]));
   }
 }

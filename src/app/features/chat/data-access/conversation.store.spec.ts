@@ -2,7 +2,7 @@ import { TestBed } from '@angular/core/testing';
 import { provideHttpClient } from '@angular/common/http';
 import { HttpTestingController, provideHttpClientTesting } from '@angular/common/http/testing';
 import { ChatStore, MSG_INDISPONIBLE } from './conversation.store';
-import { CLE_CONVERSATION } from './conversation-storage';
+import { CLE_CONVERSATION, CLE_MESSAGES } from './conversation-storage';
 import { ReponseChat } from './conversation.models';
 
 const BASE = '/api';
@@ -33,7 +33,25 @@ describe('ChatStore', () => {
     await demarrer();
     expect(store.messages().map((m) => [m.role, m.contenu])).toEqual([['assistant', 'Bonjour']]);
     expect(sessionStorage.getItem(CLE_CONVERSATION)).toBe('abc');
-    expect(sessionStorage.length).toBe(1);
+    expect(JSON.parse(sessionStorage.getItem(CLE_MESSAGES)!)).toHaveLength(1);
+  });
+
+  it('les messages sont stockés en sessionStorage et repris après rechargement', async () => {
+    await demarrer();
+    const p = store.envoyer('Salut');
+    http.expectOne(`${BASE}/conversations/abc/messages`).flush({ conversationId: 'abc', content: 'Ok' });
+    await p;
+    expect(JSON.parse(sessionStorage.getItem(CLE_MESSAGES)!).map((m: { contenu: string }) => m.contenu)).toEqual([
+      'Bonjour',
+      'Salut',
+      'Ok',
+    ]);
+
+    const rechargé = TestBed.runInInjectionContext(() => new ChatStore());
+    await rechargé.init();
+    expect(rechargé.messages().map((m) => m.contenu)).toEqual(['Bonjour', 'Salut', 'Ok']);
+    expect(rechargé.messages()[0].heure).toBeInstanceOf(Date);
+    http.expectNone(`${BASE}/conversations/start`);
   });
 
   it('C01 : init avec id présent ne rappelle pas start', async () => {

@@ -1,20 +1,26 @@
 import { ChangeDetectionStrategy, Component, computed, input } from '@angular/core';
+import { RouterLink } from '@angular/router';
 
 /** Marque, étapes 1-2-3, progression et courtier (maquette Emocio). */
 @Component({
   selector: 'app-etapes-sidebar',
+  imports: [RouterLink],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <span class="marque">Emocio</span>
     <nav aria-label="Étapes de la demande">
-      <a class="etape actif" aria-current="step">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#0B8A70" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22z"></path></svg>
+      <a class="etape" [class.actif]="etape() === 1" routerLink="/demande/projet" [attr.aria-current]="etape() === 1 ? 'step' : null">
+        @if (etape() > 1) {
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#0B8A70" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg>
+        } @else {
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#0B8A70" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22z"></path></svg>
+        }
         1. Votre projet
       </a>
-      <span class="etape">
+      <a class="etape" [class.actif]="etape() === 2" routerLink="/demande/pieces" [attr.aria-current]="etape() === 2 ? 'step' : null">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><path d="M14 2v6h6"></path></svg>
         2. Pièces justificatives
-      </span>
+      </a>
       <span class="etape">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 11 3 3L22 4"></path><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"></path></svg>
         3. Récap et envoi
@@ -44,6 +50,8 @@ import { ChangeDetectionStrategy, Component, computed, input } from '@angular/co
     .marque { padding: 0 8px; font-size: 22px; font-weight: 700; letter-spacing: -0.01em; }
     nav { display: flex; flex-direction: column; gap: 4px; }
     .etape { display: flex; align-items: center; gap: 12px; min-height: 44px; padding: 0 12px; border-radius: 10px; font-weight: 600; font-size: 15px; color: #5a6472; }
+    a.etape { text-decoration: none; }
+    a.etape:not(.actif):hover { background: #eef1f4; }
     .etape.actif { background: #eafaf7; color: #22262b; font-weight: 700; }
     .progression { display: flex; flex-direction: column; gap: 8px; padding: 0 8px; }
     .ligne { display: flex; justify-content: space-between; font-size: 13px; font-weight: 600; color: #5a6472; }
@@ -59,6 +67,8 @@ import { ChangeDetectionStrategy, Component, computed, input } from '@angular/co
 })
 export class EtapesSidebarComponent {
   readonly completude = input<number>(0);
+  /** Étape courante (1 = projet, 2 = pièces). */
+  readonly etape = input<1 | 2>(1);
   /** Nom du courtier : placeholder de la maquette, à brancher quand la source existe. */
   readonly courtierNom = '[Nom du courtier]';
   readonly pourcentage = computed(() => Math.min(100, Math.max(0, Math.round(this.completude()))));

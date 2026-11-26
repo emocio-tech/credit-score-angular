@@ -6,6 +6,8 @@ export interface Dossier {
   sous_type_conso?: string | null;
   montant_souhaite?: number | null;
   prix_bien?: number | null;
+  /** Envoyé par le backend pour les crédits auto (hors spec § 5.1). */
+  montant_vehicule?: number | null;
   apport?: number | null;
   nb_emprunteurs?: number | null;
   revenus_nets_mensuels?: number | null;

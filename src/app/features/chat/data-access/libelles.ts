@@ -5,6 +5,7 @@ export const LIBELLES_CHAMPS: Record<string, string> = {
   sous_type_conso: 'Crédit choisi',
   montant_souhaite: 'Montant',
   prix_bien: 'Prix du bien',
+  montant_vehicule: 'Prix du véhicule',
   apport: 'Apport',
   nb_emprunteurs: 'Emprunteurs',
   revenus_nets_mensuels: 'Revenus nets / mois',

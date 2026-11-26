@@ -101,6 +101,9 @@ export class DossierPanelComponent {
           valeur: d.sous_type_conso ? (LIBELLES_SOUS_TYPE_CONSO[d.sous_type_conso] ?? d.sous_type_conso) : null,
         });
       }
+      if (d.montant_vehicule != null) {
+        lignes.push({ libelle: LIBELLES_CHAMPS['montant_vehicule'], valeur: euro(d.montant_vehicule) });
+      }
       lignes.push({ libelle: LIBELLES_CHAMPS['montant_souhaite'], valeur: euro(d.montant_souhaite) });
     }
     lignes.push(

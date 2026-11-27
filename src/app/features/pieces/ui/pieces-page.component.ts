@@ -4,14 +4,15 @@ import { RouterLink } from '@angular/router';
 import { ConversationStorage } from '../../chat/data-access/conversation-storage';
 import { LIBELLES_TYPE_CREDIT } from '../../chat/data-access/libelles';
 import { EtapesSidebarComponent } from '../../chat/ui/etapes-sidebar.component';
-import { PiecesStore } from '../data-access/pieces.store';
+import { CLE_DEPOT_LIBRE, PiecesStore } from '../data-access/pieces.store';
 import { ControleIaComponent } from './controle-ia.component';
+import { DepotLibreComponent } from './depot-libre.component';
 import { PieceLigneComponent } from './piece-ligne.component';
 
 /** Étape 2 du parcours : « Pièces justificatives ». */
 @Component({
   selector: 'app-pieces-page',
-  imports: [DatePipe, RouterLink, EtapesSidebarComponent, PieceLigneComponent, ControleIaComponent],
+  imports: [DatePipe, RouterLink, EtapesSidebarComponent, PieceLigneComponent, ControleIaComponent, DepotLibreComponent],
   providers: [PiecesStore],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
@@ -58,13 +59,7 @@ import { PieceLigneComponent } from './piece-ligne.component';
             </section>
 
             <aside aria-label="Confidentialité et suite">
-              <div class="confidentialite">
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#3a4150" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>
-                <p>
-                  Documents chiffrés, partagés uniquement avec votre courtier, conservés [durée de conservation].
-                  L'IA vérifie le type de document ; votre courtier valide le dossier.
-                </p>
-              </div>
+              <app-depot-libre [analyse]="store.envois().includes(depotLibre)" (fichiers)="store.deposerLibres($event)" />
 
               <app-controle-ia [points]="store.pointsControle()" />
 
@@ -106,9 +101,6 @@ import { PieceLigneComponent } from './piece-ligne.component';
     .carte { display: flex; flex-direction: column; background: #fff; border: 1px solid #e8ebef; border-radius: 14px; box-shadow: 0 1px 2px rgba(34, 38, 43, 0.04), 0 4px 12px rgba(34, 38, 43, 0.05); }
     .attente { margin: 0; padding: 20px; font-size: 14px; color: #5a6472; }
     aside { flex: 1 1 300px; min-width: 0; display: flex; flex-direction: column; gap: 16px; }
-    .confidentialite { display: flex; gap: 12px; align-items: flex-start; padding: 16px; background: #eef1f4; border-radius: 14px; }
-    .confidentialite svg { flex: none; }
-    .confidentialite p { margin: 0; font-size: 14px; line-height: 1.55; color: #3a4150; }
     .principal { display: flex; align-items: center; justify-content: center; gap: 8px; min-height: 48px; padding: 0 24px; border: none; border-radius: 999px; background: #00c49a; text-decoration: none; font-family: inherit; font-weight: 700; font-size: 15px; color: #22262b; transition: background 160ms ease; }
     a.principal:hover { background: #00a582; }
     button.principal:disabled { opacity: 0.5; cursor: not-allowed; }
@@ -119,6 +111,7 @@ import { PieceLigneComponent } from './piece-ligne.component';
 export class PiecesPageComponent implements OnInit {
   protected readonly store = inject(PiecesStore);
   private readonly chat = inject(ConversationStorage);
+  protected readonly depotLibre = CLE_DEPOT_LIBRE;
 
   /** Rappel du projet saisi dans le chat (état déjà conservé par l'étape 1). */
   protected readonly sousTitre = computed(() => {

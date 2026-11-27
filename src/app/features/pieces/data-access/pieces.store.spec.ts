@@ -109,6 +109,46 @@ describe('PiecesStore', () => {
     expect(store.erreur()).toContain('Format non accepté');
   });
 
+  it('dépôt libre : le fichier est rangé dans la pièce reconnue', async () => {
+    await ouvrir();
+    const p = store.deposerLibres([new File([new Uint8Array(10)], 'scan.pdf', { type: 'application/pdf' })]);
+    expect(store.envois()).toEqual(['*']);
+    http.expectOne(DEPOT).flush({ text: 'Certificat de immatriculation - carte grise du véhicule' });
+    await p;
+    expect(store.envois()).toEqual([]);
+    expect(store.pieces()[1].fichiers.map((f) => f.nom)).toEqual(['scan.pdf']);
+    expect(store.pieces()[1].statut).toBe('RECU');
+    expect(store.pieces()[0].fichiers).toEqual([]);
+    expect(store.pointsControle().some((pt) => pt.message.includes('rangé dans « ' + store.pieces()[1].libelle))).toBe(true);
+  });
+
+  it('dépôt libre : plusieurs fichiers, un appel chacun', async () => {
+    await ouvrir();
+    const p = store.deposerLibres([pdf(), pdf()]);
+    http.expectOne(DEPOT).flush({ text: 'Carte nationale identite republique francaise' });
+    await Promise.resolve();
+    await Promise.resolve();
+    http.expectOne(DEPOT).flush({ text: 'Carte nationale identite republique francaise' });
+    await p;
+    // La pièce d'identité n'attend qu'un fichier : le second n'a plus de place et n'est pas rangé.
+    expect(store.pieces()[0].fichiers.length).toBe(1);
+  });
+
+  it('dépôt libre : pièce non reconnue, rien n’est rangé', async () => {
+    await ouvrir();
+    const p = store.deposerLibres([pdf()]);
+    http.expectOne(DEPOT).flush({ text: 'Une recette de cuisine sans rapport avec le dossier' });
+    await p;
+    expect(store.deposees()).toBe(0);
+    expect(store.pointsControle().some((pt) => pt.message.includes('non reconnue'))).toBe(true);
+  });
+
+  it('dépôt libre : format refusé, aucun appel', async () => {
+    await ouvrir();
+    await store.deposerLibres([pdf(10, 'application/x-msdownload')]);
+    expect(store.erreur()).toContain('Format non accepté');
+  });
+
   it('retirer enlève le fichier de la liste', async () => {
     await ouvrir();
     const p = store.deposer(store.pieces()[0], pdf());
@@ -117,6 +157,42 @@ describe('PiecesStore', () => {
     store.retirer(store.pieces()[0], store.pieces()[0].fichiers[0]);
     expect(store.pieces()[0].fichiers).toEqual([]);
     expect(store.pieces()[0].statut).toBe('ATTENDU');
+  });
+
+  it('les fichiers déposés et le Contrôle IA survivent à une actualisation', async () => {
+    await ouvrir();
+    const p = store.deposer(store.pieces()[0], pdf());
+    http.expectOne(DEPOT).flush({ text: 'Carte nationale identite republique francaise' });
+    await p;
+
+    // « Actualisation » : un nouveau store relit le sessionStorage.
+    const apres = TestBed.runInInjectionContext(() => new PiecesStore());
+    const init = apres.init();
+    http.expectOne(INIT).flush(reponse());
+    await init;
+    expect(apres.pieces()[0].fichiers.map((f) => f.nom)).toEqual(['cni.pdf']);
+    expect(apres.pieces()[0].statut).toBe('RECU');
+    expect(apres.pointsControle().some((pt) => pt.message.includes('document reconnu'))).toBe(true);
+
+    // Un nouveau dépôt ne réutilise pas un identifiant existant.
+    const q = apres.deposer(apres.pieces()[1], pdf());
+    http.expectOne(DEPOT).flush({ text: '' });
+    await q;
+    const ids = apres.pieces().flatMap((x) => x.fichiers.map((f) => f.id));
+    expect(new Set(ids).size).toBe(ids.length);
+  });
+
+  it('pourcentage : les pièces facultatives ne comptent pas', async () => {
+    await ouvrir({
+      auto: [
+        piece({ statut: 'RECU' }),
+        piece({ code: 'rib' }),
+        piece({ code: 'carte_grise', obligatoire: false }),
+        piece({ code: 'apport', obligatoire: false, statut: 'RECU' }),
+      ],
+      immobilier: [],
+    });
+    expect(store.pourcentage()).toBe(50);
   });
 
   it('pret : toutes les obligatoires reçues ou validées', async () => {

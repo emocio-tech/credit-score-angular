@@ -1,4 +1,4 @@
-export type TypeCredit = 'immobilier' | 'consommation' | 'professionnel';
+export type TypeCredit = 'immobilier' | 'consommation' | 'auto' | 'professionnel';
 
 /** Champs du dossier : noms en snake_case, partagés avec l'API (spec API § 5.1). */
 export interface Dossier {

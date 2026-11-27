@@ -35,7 +35,7 @@ import { PointControle } from '../data-access/controle-ia';
     .points { display: flex; flex-direction: column; gap: 12px; }
     .point { display: flex; gap: 10px; align-items: flex-start; padding: 14px; border-radius: 10px; }
     .point svg { flex: none; }
-    .point p { margin: 0; font-size: 14px; line-height: 1.55; }
+    .point p { margin: 0; min-width: 0; font-size: 14px; line-height: 1.55; overflow-wrap: anywhere; }
     .ok { background: #eafaf7; }
     .alerte { background: #fff9f3; }
     .vide { margin: 0; font-size: 14px; color: #5a6472; }

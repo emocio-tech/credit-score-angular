@@ -64,7 +64,7 @@ import { FichierDepose, PieceAffichee } from '../data-access/pieces.models';
     .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
     .puces { margin: 0; padding: 0 0 0 54px; list-style: none; display: flex; flex-wrap: wrap; gap: 6px; }
     .puce { display: inline-flex; align-items: center; gap: 4px; padding: 3px 4px 3px 10px; border-radius: 6px; background: #eef1f4; font-size: 12px; font-weight: 600; max-width: 100%; }
-    .nom { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .nom { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
     .retirer { flex: none; width: 22px; height: 22px; border: none; border-radius: 999px; background: transparent; font-family: inherit; font-size: 16px; line-height: 1; color: #3a4150; cursor: pointer; }
     .retirer:hover { background: rgba(34, 38, 43, 0.1); }
     @media (max-width: 600px) { .puces { padding-left: 0; } }

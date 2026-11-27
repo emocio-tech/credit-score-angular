@@ -16,6 +16,7 @@ export const LIBELLES_CHAMPS: Record<string, string> = {
 export const LIBELLES_TYPE_CREDIT: Record<string, string> = {
   immobilier: 'Immobilier',
   consommation: 'Consommation',
+  auto: 'Auto',
   professionnel: 'Professionnel',
 };
 

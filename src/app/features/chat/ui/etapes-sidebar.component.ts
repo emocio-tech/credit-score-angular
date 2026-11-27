@@ -18,13 +18,17 @@ import { RouterLink } from '@angular/router';
         1. Votre projet
       </a>
       <a class="etape" [class.actif]="etape() === 2" routerLink="/demande/pieces" [attr.aria-current]="etape() === 2 ? 'step' : null">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><path d="M14 2v6h6"></path></svg>
+        @if (etape() > 2) {
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#0B8A70" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg>
+        } @else {
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><path d="M14 2v6h6"></path></svg>
+        }
         2. Pièces justificatives
       </a>
-      <span class="etape">
+      <a class="etape" [class.actif]="etape() === 3" routerLink="/demande/recapitulatif" [attr.aria-current]="etape() === 3 ? 'step' : null">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 11 3 3L22 4"></path><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"></path></svg>
         3. Récap et envoi
-      </span>
+      </a>
     </nav>
     <div class="progression">
       <div class="ligne"><span>Dossier complété</span><strong>{{ pourcentage() }} %</strong></div>
@@ -67,8 +71,8 @@ import { RouterLink } from '@angular/router';
 })
 export class EtapesSidebarComponent {
   readonly completude = input<number>(0);
-  /** Étape courante (1 = projet, 2 = pièces). */
-  readonly etape = input<1 | 2>(1);
+  /** Étape courante (1 = projet, 2 = pièces, 3 = récapitulatif). */
+  readonly etape = input<1 | 2 | 3>(1);
   /** Nom du courtier : placeholder de la maquette, à brancher quand la source existe. */
   readonly courtierNom = '[Nom du courtier]';
   readonly pourcentage = computed(() => Math.min(100, Math.max(0, Math.round(this.completude()))));

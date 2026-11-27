@@ -104,7 +104,8 @@ export class DossierPanelComponent {
       if (d.montant_vehicule != null) {
         lignes.push({ libelle: LIBELLES_CHAMPS['montant_vehicule'], valeur: euro(d.montant_vehicule) });
       }
-      lignes.push({ libelle: LIBELLES_CHAMPS['montant_souhaite'], valeur: euro(d.montant_souhaite) });
+      // Crédit auto : le backend renvoie le besoin de financement sans `montant_souhaite`.
+      lignes.push({ libelle: LIBELLES_CHAMPS['montant_souhaite'], valeur: euro(d.montant_souhaite ?? d.besoin_financement) });
     }
     lignes.push(
       { libelle: LIBELLES_CHAMPS['nb_emprunteurs'], valeur: d.nb_emprunteurs == null ? null : String(d.nb_emprunteurs) },

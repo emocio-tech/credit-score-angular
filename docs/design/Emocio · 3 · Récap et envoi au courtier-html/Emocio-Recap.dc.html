@@ -1,0 +1,215 @@
+<!doctype html>
+<meta charset="utf-8"><style data-dc-design-system-vars>@layer{:root{--ca-ink:#16130f;--ca-ink-80:#45403a;--ca-ink-70:#6b6459;--ca-ink-55:#7a736a;--ca-ink-25:#c4bdb2;--ca-paper:#fdf6ec;--ca-paper-raised:#ffffff;--ca-paper-sunken:#f3ead9;--ca-yellow:#ffd400;--ca-yellow-deep:#e5be00;--ca-red:#ff5a5a;--ca-red-deep:#e03c3c;--ca-blue:#4a9bf5;--ca-blue-deep:#2a7bd8;--ca-green:#38d68b;--ca-green-deep:#1cb671;--ca-yellow-soft:#ffefa8;--ca-red-soft:#ffcfcb;--ca-blue-soft:#cfe3ff;--ca-green-soft:#c3f1da;--ca-green-text:#0f7a4c;--ca-red-text:#c22b2b;--ca-blue-text:#1f62b0;--text-strong:#16130f;--text-body:#16130f;--text-muted:#6b6459;--text-on-accent:#16130f;--text-positive:#0f7a4c;--text-negative:#c22b2b;--text-plan:#1f62b0;--surface-page:#fdf6ec;--surface-card:#ffffff;--surface-sunken:#f3ead9;--surface-primary:#ffefa8;--surface-accent-warn:#ffefa8;--surface-accent-negative:#ffcfcb;--surface-accent-plan:#cfe3ff;--surface-accent-positive:#c3f1da;--surface-ink:#16130f;--state-positive:#38d68b;--state-negative:#ff5a5a;--state-plan:#4a9bf5;--state-neutral:#c4bdb2;--border-ink:#16130f;--focus-ring:#4a9bf5;--shadow-xs:2px 2px 0 #16130f;--shadow-sm:3px 3px 0 #16130f;--shadow-md:5px 5px 0 #16130f;--shadow-lg:8px 8px 0 #16130f;--shadow-pressed:0px 0px 0 #16130f;--shadow-inset-sunken:inset 2px 2px 0 rgba(22, 19, 15, 0.12);--size-3xs:10px;--size-2xs:11px;--size-xs:12px;--size-sm:14px;--size-md:16px;--size-lg:18px;--size-xl:22px;--size-2xl:28px;--size-3xl:36px;--size-4xl:48px;--size-5xl:64px;--space-0:0px;--space-1:4px;--space-2:8px;--space-3:12px;--space-4:16px;--space-5:20px;--space-6:24px;--space-8:32px;--space-10:40px;--space-12:48px;--space-16:64px;--gutter-app:24px;--gap-card:20px;--gap-inline:12px;--sidebar-w:248px;--content-max:1240px;--mobile-w:390px;--tap-min:44px;--radius-none:0px;--radius-sm:8px;--radius-md:12px;--radius-lg:18px;--radius-xl:26px;--radius-pill:999px;--ease-pop:cubic-bezier(0.2, 0.9, 0.2, 1);--dur-fast:90ms;--dur-med:160ms;--weight-regular:400;--weight-medium:500;--weight-semibold:600;--weight-bold:700;--leading-tight:1.12;--leading-snug:1.2;--leading-normal:1.45;--tracking-display:-0.02em;--tracking-normal:0em;--tracking-label:0.08em;--stroke-hair:2px;--stroke:3px;--stroke-heavy:4px;--lift-hover:translate(-2px, -2px);--press:translate(3px, 3px);--transition-interactive:transform 90ms cubic-bezier(0.2, 0.9, 0.2, 1), box-shadow 90ms cubic-bezier(0.2, 0.9, 0.2, 1), background-color 160ms linear;--pattern-dots:radial-gradient(rgba(22, 19, 15, 0.13) 1.5px, transparent 1.6px);--pattern-grid:linear-gradient(#C4BDB2 1px, transparent 1px), linear-gradient(90deg, #C4BDB2 1px, transparent 1px);--pattern-stripes:repeating-linear-gradient(-45deg, #C4BDB2 0 2px, transparent 2px 9px);--font-display:"Archivo Black", "Arial Black", sans-serif;--font-ui:"Space Grotesk", "Helvetica Neue", Helvetica, sans-serif;--font-mono:"JetBrains Mono", "SFMono-Regular", Consolas, monospace;--font-type-display-xl:400 64px/1.12 "Archivo Black", "Arial Black", sans-serif;--font-type-display-l:400 36px/1.12 "Archivo Black", "Arial Black", sans-serif;--font-type-display-m:400 22px/1.2 "Archivo Black", "Arial Black", sans-serif;--font-type-title:700 18px/1.2 "Space Grotesk", "Helvetica Neue", Helvetica, sans-serif;--font-type-body:400 14px/1.45 "Space Grotesk", "Helvetica Neue", Helvetica, sans-serif;--font-type-body-strong:600 14px/1.45 "Space Grotesk", "Helvetica Neue", Helvetica, sans-serif;--font-type-label:700 11px/1.2 "Space Grotesk", "Helvetica Neue", Helvetica, sans-serif;--font-type-money-xl:700 48px/1 "JetBrains Mono", "SFMono-Regular", Consolas, monospace;--font-type-money:700 16px/1.2 "JetBrains Mono", "SFMono-Regular", Consolas, monospace;--green-500:#00c49a;--green-600:#00a582;--green-700:#0b8a70;--green-100:#c9f2e7;--green-050:#eafaf7;--ink-900:#22262b;--ink-700:#3a4150;--ink-500:#5a6472;--ink-300:#9aa1ac;--border-soft:#e8ebef;--tint-mint:#eafaf7;--tint-rose:#feeeee;--tint-sky:#ecfbfe;--tint-cream:#fff9f3;--emotion-positive:#6cc24a;--emotion-neutral:#f9d0c0;--emotion-mixed:#f7941d;--emotion-negative:#f4364c;--emotion-insight:#7b61c9;--illus-coral:#ff6b5e;--illus-salmon:#f9a188;--illus-indigo:#5b5fc7;--illus-navy:#2b2e7a;--illus-teal:#17b89c;--illus-cyan:#29c8d2;--illus-cream:#faebc3;--illus-lilac:#c9cdf4;--text-heading:#22262b;--text-faint:#9aa1ac;--text-on-brand:#ffffff;--action-primary:#00c49a;--action-primary-hover:#00a582;--link:#00a582;--surface-brand-tint:#eafaf7;--danger:#e5484d;--warning:#f7941d;--success:#00c49a;--shadow-card:0 1px 2px rgba(34, 38, 43, 0.04), 0 4px 12px rgba(34, 38, 43, 0.05);--shadow-raised:0 6px 24px rgba(34, 38, 43, 0.10);--shadow-focus:0 0 0 3px rgba(0, 196, 154, 0.35);--space-24:96px;--border-width:1px;--weight-body:500;--text-xs:12px;--text-sm:13px;--text-base:15px;--text-md:17px;--text-lg:20px;--text-xl:24px;--text-2xl:30px;--text-3xl:38px;--text-4xl:52px;--leading-body:1.55;--tracking-caps:0.06em;--font-sans:'Quicksand', 'Trebuchet MS', 'Segoe UI', sans-serif;}}</style>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Demande de crédit — récapitulatif et envoi (Emocio)</title>
+<script src="./vendor/react.js"></script>
+<script src="./vendor/react-dom.js"></script>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#F8F9FB}
+a{color:#22262B;text-decoration-color:#00C49A;text-decoration-thickness:2px;text-underline-offset:3px}a:hover{color:#0B8A70}
+.btn-p{transition:background 160ms ease}.btn-p:hover{background:#00A582 !important}
+.btn-s{transition:background 160ms ease}.btn-s:hover{background:#EEF1F4 !important}
+.nav-i:hover{background:#EEF1F4}
+</style>
+</helmet>
+<div style="min-height: 1200px; font-family: 'Quicksand', 'Trebuchet MS', 'Segoe UI', sans-serif; font-weight: 500; color: #22262B; background: #F8F9FB; display: flex; flex-wrap: wrap; align-items: stretch">
+
+  <aside style="flex: 1 1 240px; min-width: 0; box-sizing: border-box; padding: 24px 16px; background: #FFFFFF; border-right: 1px solid #E8EBEF; display: flex; flex-direction: column; gap: 28px">
+    <span style="padding: 0 8px; font-size: 22px; font-weight: 700; letter-spacing: -0.01em">[Nom de l'app]</span>
+    <nav aria-label="Étapes de la demande" style="display: flex; flex-direction: column; gap: 4px">
+      <a class="nav-i" href="Emocio-Chat.dc.html" style="display: flex; align-items: center; gap: 12px; min-height: 44px; padding: 0 12px; border-radius: 10px; text-decoration: none; font-weight: 600; font-size: 15px; color: #5A6472">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#0B8A70" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg>1. Votre projet</a>
+      <a class="nav-i" href="Emocio-Pieces.dc.html" style="display: flex; align-items: center; gap: 12px; min-height: 44px; padding: 0 12px; border-radius: 10px; text-decoration: none; font-weight: 600; font-size: 15px; color: #5A6472">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#0B8A70" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg>2. Pièces justificatives</a>
+      <a href="Emocio-Recap.dc.html" aria-current="step" style="display: flex; align-items: center; gap: 12px; min-height: 44px; padding: 0 12px; border-radius: 10px; background: #EAFAF7; text-decoration: none; font-weight: 700; font-size: 15px">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#0B8A70" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 11 3 3L22 4"></path><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"></path></svg>3. Récap et envoi</a>
+    </nav>
+    <div style="display: flex; flex-direction: column; gap: 8px; padding: 0 8px">
+      <div style="display: flex; justify-content: space-between; font-size: 13px; font-weight: 600; color: #5A6472"><span>Dossier complété</span><span style="color: #22262B; font-weight: 700">92 %</span></div>
+      <div role="img" aria-label="Dossier complété à 92 %" style="height: 8px; border-radius: 999px; background: #EEF1F4; overflow: hidden"><div style="width: 92%; height: 100%; border-radius: 999px; background: #00C49A"></div></div>
+    </div>
+    <div style="margin-top: auto; display: flex; flex-direction: column; gap: 6px; padding: 16px; border-radius: 14px; background: #F8F9FB">
+      <span style="font-size: 13px; color: #5A6472">Votre courtier</span>
+      <span style="font-weight: 700; font-size: 15px">[Nom du courtier]</span>
+      <a href="#" style="font-size: 14px; font-weight: 600">Parler au courtier</a>
+    </div>
+  </aside>
+
+  <main style="flex: 999 1 560px; min-width: 0; box-sizing: border-box; padding: 28px 32px 40px; display: flex; flex-direction: column; gap: 24px">
+    <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px">
+      <nav aria-label="Fil d'Ariane" style="font-size: 14px; color: #5A6472">Demande de crédit / <span style="color: #22262B; font-weight: 600">3. Récap et envoi</span></nav>
+      <span style="font-size: 13px; color: #5A6472">Brouillon enregistré à 10:38</span>
+    </div>
+
+    <div style="display: flex; flex-direction: column; gap: 6px">
+      <h1 style="margin: 0; font-size: 30px; font-weight: 700; line-height: 1.15">Récapitulatif du dossier</h1>
+      <p style="margin: 0; font-size: 15px; color: #5A6472">Synthèse préparée par l'IA à partir de vos réponses et de vos pièces. Relisez-la avant l'envoi.</p>
+    </div>
+
+    <div style="display: flex; flex-wrap: wrap; gap: 16px">
+      <div style="flex: 1 1 200px; display: flex; flex-direction: column; gap: 6px; padding: 20px; background: #FFFFFF; border: 1px solid #E8EBEF; border-radius: 14px; box-shadow: 0 1px 2px rgba(34, 38, 43, 0.04), 0 4px 12px rgba(34, 38, 43, 0.05)">
+        <span style="font-size: 13px; font-weight: 600; color: #5A6472">Besoin de financement</span>
+        <span style="font-size: 30px; font-weight: 700; line-height: 1.15">262 400 €</span>
+        <span style="font-size: 13px; color: #5A6472">Prix + notaire − apport</span>
+      </div>
+      <div style="flex: 1 1 200px; display: flex; flex-direction: column; gap: 6px; padding: 20px; background: #FFFFFF; border: 1px solid #E8EBEF; border-radius: 14px; box-shadow: 0 1px 2px rgba(34, 38, 43, 0.04), 0 4px 12px rgba(34, 38, 43, 0.05)">
+        <span style="font-size: 13px; font-weight: 600; color: #5A6472">Durée souhaitée</span>
+        <span style="font-size: 30px; font-weight: 700; line-height: 1.15">25 ans</span>
+        <span style="font-size: 13px; color: #5A6472">300 mensualités</span>
+      </div>
+      <div style="flex: 1 1 200px; display: flex; flex-direction: column; gap: 6px; padding: 20px; background: #ECFBFE; border-radius: 14px">
+        <div style="display: flex; justify-content: space-between; align-items: center; gap: 8px">
+          <span style="font-size: 13px; font-weight: 600; color: #3A4150">Mensualité estimée</span>
+          <span style="padding: 2px 8px; border-radius: 999px; background: #FFFFFF; font-size: 12px; font-weight: 600">estimation</span>
+        </div>
+        <span style="font-size: 30px; font-weight: 700; line-height: 1.15">≈ 1 300 €</span>
+        <span style="font-size: 13px; color: #3A4150">Hypothèse [taux] %, hors assurance</span>
+      </div>
+      <div style="flex: 1 1 200px; display: flex; flex-direction: column; gap: 8px; padding: 20px; background: #EAFAF7; border-radius: 14px">
+        <div style="display: flex; justify-content: space-between; align-items: center; gap: 8px">
+          <span style="font-size: 13px; font-weight: 600; color: #3A4150">Taux d'endettement</span>
+          <span style="display: inline-flex; align-items: center; gap: 6px; padding: 2px 10px; border-radius: 999px; background: #FFFFFF; font-size: 12px; font-weight: 700"><span aria-hidden="true" style="width: 8px; height: 8px; border-radius: 999px; background: #00C49A"></span>Confortable</span>
+        </div>
+        <span style="font-size: 30px; font-weight: 700; line-height: 1.15">23,9 %</span>
+        <div role="img" aria-label="23,9 % pour un plafond de 35 %" style="position: relative; height: 8px; border-radius: 999px; background: #FFFFFF">
+          <div style="width: 47.8%; height: 100%; border-radius: 999px; background: #00C49A"></div>
+          <div style="position: absolute; left: 70%; top: -4px; bottom: -4px; width: 2px; border-radius: 2px; background: #22262B"></div>
+        </div>
+        <span style="font-size: 13px; color: #3A4150">Plafond usuel : 35 %</span>
+      </div>
+    </div>
+
+    <div style="display: flex; flex-wrap: wrap; gap: 24px; align-items: flex-start">
+      <div style="flex: 999 1 520px; min-width: 0; display: flex; flex-direction: column; gap: 24px">
+
+        <div style="display: flex; flex-wrap: wrap; gap: 16px">
+          <section style="flex: 1 1 260px; min-width: 0; display: flex; flex-direction: column; gap: 8px; padding: 20px; background: #FFFFFF; border: 1px solid #E8EBEF; border-radius: 14px">
+            <div style="display: flex; justify-content: space-between; align-items: baseline">
+              <h2 style="margin: 0; font-size: 20px; font-weight: 700">3.1 Projet</h2>
+              <a href="Emocio-Chat.dc.html" style="font-size: 14px; font-weight: 600">Modifier</a>
+            </div>
+            <dl style="margin: 0; display: flex; flex-direction: column">
+              <div style="display: flex; justify-content: space-between; gap: 12px; padding: 10px 0; border-bottom: 1px solid #E8EBEF"><dt style="font-size: 14px; color: #5A6472">Type</dt><dd style="margin: 0; font-size: 14px; font-weight: 700">Immobilier · résidence principale</dd></div>
+              <div style="display: flex; justify-content: space-between; gap: 12px; padding: 10px 0; border-bottom: 1px solid #E8EBEF"><dt style="font-size: 14px; color: #5A6472">Localisation</dt><dd style="margin: 0; font-size: 14px; font-weight: 700">Lyon</dd></div>
+              <div style="display: flex; justify-content: space-between; gap: 12px; padding: 10px 0; border-bottom: 1px solid #E8EBEF"><dt style="font-size: 14px; color: #5A6472">Prix du bien</dt><dd style="margin: 0; font-size: 14px; font-weight: 700">280 000 €</dd></div>
+              <div style="display: flex; justify-content: space-between; gap: 12px; padding: 10px 0; border-bottom: 1px solid #E8EBEF"><dt style="font-size: 14px; color: #5A6472">Frais de notaire (est.)</dt><dd style="margin: 0; font-size: 14px; font-weight: 700">22 400 €</dd></div>
+              <div style="display: flex; justify-content: space-between; gap: 12px; padding: 10px 0"><dt style="font-size: 14px; color: #5A6472">Apport</dt><dd style="margin: 0; font-size: 14px; font-weight: 700">40 000 € · 14 %</dd></div>
+            </dl>
+          </section>
+
+          <section style="flex: 1 1 260px; min-width: 0; display: flex; flex-direction: column; gap: 8px; padding: 20px; background: #FFFFFF; border: 1px solid #E8EBEF; border-radius: 14px">
+            <div style="display: flex; justify-content: space-between; align-items: baseline">
+              <h2 style="margin: 0; font-size: 20px; font-weight: 700">3.2 Emprunteurs et charges</h2>
+              <a href="Emocio-Chat.dc.html" style="font-size: 14px; font-weight: 600">Modifier</a>
+            </div>
+            <dl style="margin: 0; display: flex; flex-direction: column">
+              <div style="display: flex; justify-content: space-between; gap: 12px; padding: 10px 0; border-bottom: 1px solid #E8EBEF"><dt style="font-size: 14px; color: #5A6472">Emprunteur 1 · CDI, 4 ans</dt><dd style="margin: 0; font-size: 14px; font-weight: 700">3 400 € / mois</dd></div>
+              <div style="display: flex; justify-content: space-between; gap: 12px; padding: 10px 0; border-bottom: 1px solid #E8EBEF"><dt style="font-size: 14px; color: #5A6472">Emprunteur 2 · CDI</dt><dd style="margin: 0; font-size: 14px; font-weight: 700">2 800 € / mois</dd></div>
+              <div style="display: flex; justify-content: space-between; gap: 12px; padding: 10px 0; border-bottom: 1px solid #E8EBEF"><dt style="font-size: 14px; color: #5A6472">Revenus du foyer</dt><dd style="margin: 0; font-size: 14px; font-weight: 700">6 200 € / mois</dd></div>
+              <div style="display: flex; justify-content: space-between; gap: 12px; padding: 10px 0; border-bottom: 1px solid #E8EBEF"><dt style="font-size: 14px; color: #5A6472">Crédit en cours</dt><dd style="margin: 0; font-size: 14px; font-weight: 700">− 180 € / mois</dd></div>
+              <div style="display: flex; justify-content: space-between; gap: 12px; padding: 10px 0"><dt style="font-size: 14px; color: #5A6472">Pièces fournies</dt><dd style="margin: 0; font-size: 14px; font-weight: 700">5 / 6</dd></div>
+            </dl>
+          </section>
+        </div>
+
+        <section style="display: flex; flex-direction: column; gap: 12px">
+          <h2 style="margin: 0; font-size: 20px; font-weight: 700">3.3 Points d'attention pour le courtier</h2>
+          <div style="display: flex; flex-wrap: wrap; gap: 12px">
+            <div style="flex: 1 1 240px; display: flex; flex-direction: column; gap: 6px; padding: 16px; border-radius: 14px; background: #FEEEEE">
+              <span style="font-size: 13px; font-weight: 700; color: #3A4150">À compléter</span>
+              <p style="margin: 0; font-size: 14px; line-height: 1.55">Bulletin de septembre de l'emprunteur 2 manquant. <a href="Emocio-Pieces.dc.html" style="font-weight: 600">Ajouter la pièce</a></p>
+            </div>
+            <div style="flex: 1 1 240px; display: flex; flex-direction: column; gap: 6px; padding: 16px; border-radius: 14px; background: #EAFAF7">
+              <span style="font-size: 13px; font-weight: 700; color: #3A4150">Point fort</span>
+              <p style="margin: 0; font-size: 14px; line-height: 1.55">L'apport couvre les frais de notaire et une partie du prix : un argument favorable à présenter aux banques.</p>
+            </div>
+          </div>
+          <div style="display: flex; flex-direction: column; gap: 6px">
+            <label for="note-e" style="font-size: 13px; font-weight: 700; color: #3A4150">Message pour votre courtier (facultatif)</label>
+            <textarea id="note-e" rows="3" placeholder="Ex. : nous souhaitons une réponse avant la signature du compromis, prévue fin décembre." style="box-sizing: border-box; width: 100%; padding: 12px 14px; border: 1px solid #9AA1AC; border-radius: 10px; background: #FFFFFF; font-family: inherit; font-size: 15px; font-weight: 500; color: #22262B; resize: vertical"></textarea>
+          </div>
+        </section>
+      </div>
+
+      <aside aria-label="Envoi au courtier" style="flex: 1 1 300px; min-width: 0; display: flex; flex-direction: column; gap: 16px; padding: 24px; background: #FFFFFF; border: 1px solid #E8EBEF; border-radius: 14px; box-shadow: 0 6px 24px rgba(34, 38, 43, 0.10)">
+        <h2 style="margin: 0; font-size: 20px; font-weight: 700">Votre courtier</h2>
+        <div style="display: flex; align-items: center; gap: 12px">
+          <span aria-hidden="true" style="flex: none; width: 48px; height: 48px; border-radius: 999px; background: #EAFAF7; color: #0B8A70; display: flex; align-items: center; justify-content: center"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="7" r="4"></circle><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"></path></svg></span>
+          <div style="display: flex; flex-direction: column; gap: 2px">
+            <span style="font-weight: 700; font-size: 16px">[Nom du courtier]</span>
+            <span style="font-size: 14px; color: #5A6472">[Cabinet] · ORIAS n° [numéro]</span>
+          </div>
+        </div>
+        <p style="margin: 0; font-size: 14px; line-height: 1.55; color: #5A6472">Votre courtier relit le dossier, complète l'analyse et le présente aux banques partenaires. Réponse sous [délai].</p>
+
+        <sc-if value="{{ notSent }}" hint-placeholder-val="{{ true }}">
+          <div style="display: flex; flex-direction: column; gap: 14px; padding-top: 16px; border-top: 1px solid #E8EBEF">
+            <label style="display: flex; gap: 10px; align-items: flex-start; font-size: 14px; line-height: 1.5; cursor: pointer">
+              <input type="checkbox" checked="{{ c1 }}" onChange="{{ toggle1 }}" style="flex: none; width: 20px; height: 20px; margin: 0; accent-color: #00A582; cursor: pointer">
+              J'autorise la transmission de mon dossier et de mes pièces à mon courtier.
+            </label>
+            <label style="display: flex; gap: 10px; align-items: flex-start; font-size: 14px; line-height: 1.5; cursor: pointer">
+              <input type="checkbox" checked="{{ c2 }}" onChange="{{ toggle2 }}" style="flex: none; width: 20px; height: 20px; margin: 0; accent-color: #00A582; cursor: pointer">
+              Je certifie l'exactitude des informations déclarées.
+            </label>
+            <sc-if value="{{ canSend }}" hint-placeholder-val="{{ false }}">
+              <button class="btn-p" type="button" onClick="{{ send }}" style="display: flex; align-items: center; justify-content: center; gap: 8px; min-height: 52px; border: none; border-radius: 999px; background: #00C49A; font-family: inherit; font-size: 16px; font-weight: 700; color: #22262B; cursor: pointer">Envoyer au courtier
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 2 11 13"></path><path d="M22 2 15 22 11 13 2 9 22 2z"></path></svg></button>
+            </sc-if>
+            <sc-if value="{{ cannotSend }}" hint-placeholder-val="{{ true }}">
+              <button type="button" disabled="" style="display: flex; align-items: center; justify-content: center; gap: 8px; min-height: 52px; border: none; border-radius: 999px; background: #EEF1F4; font-family: inherit; font-size: 16px; font-weight: 700; color: #5A6472; cursor: not-allowed">Envoyer au courtier</button>
+            </sc-if>
+            <span style="font-size: 13px; color: #5A6472; text-align: center">Vous pourrez ajouter la pièce manquante après l'envoi.</span>
+          </div>
+        </sc-if>
+
+        <sc-if value="{{ sent }}" hint-placeholder-val="{{ false }}">
+          <div role="status" style="display: flex; flex-direction: column; gap: 10px; padding: 18px; background: #EAFAF7; border-radius: 14px">
+            <div style="display: flex; align-items: center; gap: 10px">
+              <span aria-hidden="true" style="width: 32px; height: 32px; border-radius: 999px; background: #00C49A; color: #22262B; display: flex; align-items: center; justify-content: center"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg></span>
+              <span style="font-size: 18px; font-weight: 700">Dossier envoyé</span>
+            </div>
+            <p style="margin: 0; font-size: 14px; line-height: 1.55">Votre courtier a reçu le dossier et 5 pièces. Vous serez prévenu dès qu'il l'aura relu.</p>
+            <button class="btn-s" type="button" onClick="{{ reset }}" style="align-self: flex-start; min-height: 44px; padding: 0 18px; border: 1px solid #9AA1AC; border-radius: 999px; background: #FFFFFF; font-family: inherit; font-size: 14px; font-weight: 600; color: #22262B; cursor: pointer">Revoir le dossier</button>
+          </div>
+        </sc-if>
+      </aside>
+    </div>
+  </main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":1200}}'>
+class Component extends DCLogic {
+constructor(props) {
+super(props);
+this.state = { c1: false, c2: false, sent: false };
+}
+renderVals() {
+const s = this.state;
+const canSend = s.c1 && s.c2;
+return {
+c1: s.c1,
+c2: s.c2,
+canSend: canSend,
+cannotSend: !canSend,
+sent: s.sent,
+notSent: !s.sent,
+toggle1: () => this.setState({ c1: !this.state.c1 }),
+toggle2: () => this.setState({ c2: !this.state.c2 }),
+send: () => this.setState({ sent: true }),
+reset: () => this.setState({ sent: false, c1: false, c2: false })
+};
+}
+}
+</script>
+</body>
+</html>

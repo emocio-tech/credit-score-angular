@@ -5,6 +5,8 @@ export const CLE_CONVERSATION = 'creditscore.conversationId';
 
 export const CLE_MESSAGES = 'creditscore.messages';
 export const CLE_ETAT = 'creditscore.etat';
+/** Fichiers déposés sur la page des pièces (noms seulement) et points du Contrôle IA. */
+export const CLE_PIECES = 'creditscore.pieces';
 
 /** Stocke dans sessionStorage l'identifiant de conversation, les messages et l'état du dossier. */
 @Injectable({ providedIn: 'root' })
@@ -67,6 +69,7 @@ export class ConversationStorage {
       sessionStorage.removeItem(CLE_CONVERSATION);
       sessionStorage.removeItem(CLE_MESSAGES);
       sessionStorage.removeItem(CLE_ETAT);
+      sessionStorage.removeItem(CLE_PIECES);
     } catch {
       /* rien à faire */
     }

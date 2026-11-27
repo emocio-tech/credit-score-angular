@@ -1,8 +1,8 @@
 import { HttpErrorResponse } from '@angular/common/http';
 import { Injectable, computed, inject, signal } from '@angular/core';
 import { firstValueFrom } from 'rxjs';
-import { ConversationStorage } from '../../chat/data-access/conversation-storage';
-import { PointControle, controlerTexte } from './controle-ia';
+import { CLE_PIECES, ConversationStorage } from '../../chat/data-access/conversation-storage';
+import { LONGUEUR_MIN_TEXTE, PointControle, controlerTexte, reconnaitrePiece } from './controle-ia';
 import {
   MSG_CHARGEMENT,
   MSG_FICHIER_TROP_GROS,
@@ -14,9 +14,35 @@ import {
 import { PiecesApi } from './pieces.api';
 import { FichierDepose, PieceAffichee, PieceJointe } from './pieces.models';
 
+/** Valeur de `envois` pendant l'analyse d'un dépôt libre (aucune pièce de ligne ne porte ce code). */
+export const CLE_DEPOT_LIBRE = '*';
+
 /** Clé de la liste renvoyée par `/documents/init` : immobilier → `immobilier`, tout autre crédit → `auto`. */
 export function cleListe(typeCredit: string | null | undefined): 'immobilier' | 'auto' {
   return typeCredit === 'immobilier' ? 'immobilier' : 'auto';
+}
+
+interface Sauvegarde {
+  deposes: Record<string, FichierDepose[]>;
+  points: PointControle[];
+}
+
+function lireSauvegarde(): Sauvegarde {
+  try {
+    const brut = sessionStorage.getItem(CLE_PIECES);
+    const d = brut ? (JSON.parse(brut) as Partial<Sauvegarde>) : null;
+    if (d && typeof d.deposes === 'object' && d.deposes && Array.isArray(d.points)) {
+      return { deposes: d.deposes, points: d.points };
+    }
+  } catch {
+    /* sauvegarde illisible : on repart de zéro */
+  }
+  return { deposes: {}, points: [] };
+}
+
+function prochainIdApres(deposes: Record<string, FichierDepose[]>): number {
+  const ids = Object.values(deposes).flatMap((l) => l.map((f) => f.id));
+  return ids.length ? Math.max(...ids) + 1 : 1;
 }
 
 /** État de la page des pièces : liste du backend + fichiers déposés pendant la session. */
@@ -24,10 +50,11 @@ export function cleListe(typeCredit: string | null | undefined): 'immobilier' | 
 export class PiecesStore {
   private readonly api = inject(PiecesApi);
   private readonly storage = inject(ConversationStorage);
-  private prochainId = 1;
+  private readonly restaure = lireSauvegarde();
+  private prochainId = prochainIdApres(this.restaure.deposes);
 
   private readonly catalogue = signal<PieceJointe[]>([]);
-  private readonly deposes = signal<Readonly<Record<string, FichierDepose[]>>>({});
+  private readonly deposes = signal<Readonly<Record<string, FichierDepose[]>>>(this.restaure.deposes);
   readonly chargement = signal(false);
   /** Codes des pièces dont l'envoi est en cours. */
   readonly envois = signal<readonly string[]>([]);
@@ -43,7 +70,7 @@ export class PiecesStore {
     }),
   );
 
-  private readonly pointsSession = signal<readonly PointControle[]>([]);
+  private readonly pointsSession = signal<readonly PointControle[]>(this.restaure.points);
   /** Points du « Contrôle IA » : vérifications des fichiers déposés + pièces obligatoires manquantes. */
   readonly pointsControle = computed<PointControle[]>(() => [
     ...this.pointsSession(),
@@ -54,9 +81,11 @@ export class PiecesStore {
 
   readonly attendues = computed(() => this.pieces().length);
   readonly deposees = computed(() => this.pieces().filter((p) => p.statut === 'RECU' || p.statut === 'VALIDE').length);
+  /** Progression du dossier : seules les pièces obligatoires comptent (les facultatives sont exclues). */
   readonly pourcentage = computed(() => {
-    const total = this.attendues();
-    return total ? Math.round((this.deposees() / total) * 100) : 0;
+    const obligatoires = this.pieces().filter((p) => p.obligatoire);
+    const deposees = obligatoires.filter((p) => p.statut === 'RECU' || p.statut === 'VALIDE').length;
+    return obligatoires.length ? Math.round((deposees / obligatoires.length) * 100) : 0;
   });
   /** Toutes les pièces obligatoires sont déposées ou validées. */
   readonly pret = computed(() => {
@@ -95,6 +124,7 @@ export class PiecesStore {
       this.deposes.update((d) => ({ ...d, [piece.code]: [...(d[piece.code] ?? []), depose] }));
       const points = controlerTexte(piece.code, piece.libelle, reponse?.text ?? '').map((p) => ({ ...p, fichierId: depose.id }));
       this.pointsSession.update((l) => [...l, ...points]);
+      this.sauver();
       this.dernierEnregistrement.set(new Date());
     } catch (e) {
       this.erreur.set(e instanceof HttpErrorResponse ? messagePourStatut(e.status) : messagePourStatut(0));
@@ -103,10 +133,64 @@ export class PiecesStore {
     }
   }
 
+  /**
+   * Dépôt libre : envoie chaque fichier (un à la fois), puis le range dans la pièce reconnue
+   * parmi celles qui peuvent encore en recevoir. Sans correspondance, il n'est pas rangé.
+   */
+  async deposerLibres(fichiers: readonly File[]): Promise<void> {
+    for (const fichier of fichiers) await this.deposerLibre(fichier);
+  }
+
+  private async deposerLibre(fichier: File): Promise<void> {
+    const refus = this.controler(fichier);
+    if (refus) {
+      this.erreur.set(refus);
+      return;
+    }
+    this.erreur.set(null);
+    this.envois.update((l) => [...l, CLE_DEPOT_LIBRE]);
+    try {
+      const reponse = await firstValueFrom(this.api.deposer(fichier));
+      const texte = reponse?.text ?? '';
+      const ouvertes = this.pieces().filter((p) => p.statut !== 'VALIDE' && p.fichiers.length < p.nombreAttendu);
+      const code = texte.trim().length < LONGUEUR_MIN_TEXTE ? null : reconnaitrePiece(texte, ouvertes.map((p) => p.code));
+      const piece = ouvertes.find((p) => p.code === code);
+      if (piece) {
+        const depose: FichierDepose = { id: this.prochainId++, nom: fichier.name };
+        this.deposes.update((d) => ({ ...d, [piece.code]: [...(d[piece.code] ?? []), depose] }));
+        this.pointsSession.update((l) => [
+          ...l,
+          { niveau: 'ok', message: `${fichier.name} : reconnu et rangé dans « ${piece.libelle} ».`, fichierId: depose.id },
+        ]);
+      } else {
+        this.pointsSession.update((l) => [
+          ...l,
+          { niveau: 'alerte', message: `${fichier.name} : pièce non reconnue, elle n'a pas été rangée. Ajoutez-la depuis la ligne concernée.` },
+        ]);
+      }
+      this.sauver();
+      this.dernierEnregistrement.set(new Date());
+    } catch (e) {
+      this.erreur.set(e instanceof HttpErrorResponse ? messagePourStatut(e.status) : messagePourStatut(0));
+    } finally {
+      this.envois.update((l) => this.sans(l, CLE_DEPOT_LIBRE));
+    }
+  }
+
   /** Retire le fichier de la liste affichée (le backend n'expose pas de suppression). */
   retirer(piece: PieceJointe, fichier: FichierDepose): void {
     this.deposes.update((d) => ({ ...d, [piece.code]: (d[piece.code] ?? []).filter((f) => f.id !== fichier.id) }));
     this.pointsSession.update((l) => l.filter((p) => p.fichierId !== fichier.id));
+    this.sauver();
+  }
+
+  /** Garde en sessionStorage les noms des fichiers déposés et les points du Contrôle IA (survit à l'actualisation). */
+  private sauver(): void {
+    try {
+      sessionStorage.setItem(CLE_PIECES, JSON.stringify({ deposes: this.deposes(), points: this.pointsSession() }));
+    } catch {
+      /* stockage indisponible : les dépôts ne survivront pas au rechargement */
+    }
   }
 
   /** Contrôle de confort avant envoi ; le serveur reste l'autorité. */

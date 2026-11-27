@@ -29,6 +29,25 @@ function normaliser(texte: string): string {
 }
 
 /**
+ * Devine à quelle pièce appartient un texte extrait, parmi les codes proposés :
+ * celle dont le plus de mots-clés apparaissent. `null` si aucun mot-clé ne correspond.
+ * Indicatif uniquement : le courtier valide le dossier.
+ */
+export function reconnaitrePiece(texte: string, codes: readonly string[]): string | null {
+  const brut = normaliser(texte);
+  let meilleur: string | null = null;
+  let score = 0;
+  for (const code of codes) {
+    const n = (MOTS_CLES[code] ?? []).filter((m) => brut.includes(m)).length;
+    if (n > score) {
+      meilleur = code;
+      score = n;
+    }
+  }
+  return meilleur;
+}
+
+/**
  * Vérifie, côté front, le texte extrait par le backend pour une pièce.
  * Ce n'est qu'un contrôle indicatif (il ne détecte pas les faux) : le courtier valide le dossier.
  * Pour un code sans mots-clés connus, seule la lisibilité est contrôlée.

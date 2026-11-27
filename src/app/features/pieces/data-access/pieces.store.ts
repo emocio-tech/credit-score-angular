@@ -27,7 +27,7 @@ interface Sauvegarde {
   points: PointControle[];
 }
 
-function lireSauvegarde(): Sauvegarde {
+export function lireSauvegarde(): Sauvegarde {
   try {
     const brut = sessionStorage.getItem(CLE_PIECES);
     const d = brut ? (JSON.parse(brut) as Partial<Sauvegarde>) : null;

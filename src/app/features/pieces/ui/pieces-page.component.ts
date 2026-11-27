@@ -17,7 +17,7 @@ import { PieceLigneComponent } from './piece-ligne.component';
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <div class="coque">
-      <app-etapes-sidebar class="lateral" [etape]="2" [completude]="store.pourcentage()" />
+      <app-etapes-sidebar class="lateral" [etape]="2" [completude]="store.pourcentage()" [etape2Accessible]="true" [etape3Accessible]="store.pret()" />
 
       <main>
         <div class="barre-haute">

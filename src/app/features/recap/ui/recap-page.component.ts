@@ -25,7 +25,7 @@ interface Ligne {
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <div class="coque">
-      <app-etapes-sidebar class="lateral" [etape]="3" [completude]="store.pourcentage()" />
+      <app-etapes-sidebar class="lateral" [etape]="3" [completude]="store.pourcentage()" [etape2Accessible]="true" [etape3Accessible]="true" />
 
       <main>
         <div class="barre-haute">
@@ -130,7 +130,7 @@ interface Ligne {
                 <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="7" r="4"></circle><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"></path></svg>
               </span>
               <div class="qui">
-                <span class="nom">[Nom du courtier]</span>
+                <span class="nom">Credit agency</span>
                 <span class="petit">[Cabinet] · ORIAS n° [numéro]</span>
               </div>
             </div>

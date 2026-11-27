@@ -22,7 +22,7 @@ import { SaisieComponent } from './saisie.component';
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <div class="coque">
-      <app-etapes-sidebar class="lateral" [completude]="store.completude() ?? 0" />
+      <app-etapes-sidebar class="lateral" [completude]="store.completude() ?? 0" [etape2Accessible]="store.termine()" />
 
       <main>
         <div class="barre-haute">
